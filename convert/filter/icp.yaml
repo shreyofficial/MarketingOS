@@ -1,0 +1,201 @@
+# ============================================================================
+# ICP Configuration — Ideal Customer Profile filter rules
+# ============================================================================
+#
+# This file defines WHO qualifies as a target lead. The icp_filter.py engine
+# reads this config and applies each filter in sequence. Edit this file to
+# adjust your ICP without touching code.
+#
+# Built by Sendora AI — sendora.ai
+# ============================================================================
+
+
+# ----------------------------------------------------------------------------
+# Geographic Filter
+# ----------------------------------------------------------------------------
+# Controls which countries/regions are allowed through the pipeline.
+#
+# mode:
+#   "allowlist" — only listed countries pass (everything else rejected)
+#   "blocklist" — everything passes EXCEPT listed countries
+#
+# countries:
+#   List of ISO 3166-1 alpha-2 codes. Case-insensitive in code, but
+#   use uppercase here for readability.
+#
+# regions:
+#   Alternative to listing individual countries. Valid region names:
+#     north_america, europe, middle_east, asia_pacific, latin_america, africa
+#   If both "countries" and "regions" are specified, they are merged (union).
+#
+geographic:
+  mode: "allowlist"
+  countries:
+    # North America
+    - US
+    - CA
+    # Europe — Western
+    - GB
+    - DE
+    - FR
+    - ES
+    - NL
+    - IT
+    - PT
+    - BE
+    - LU
+    - CH
+    - AT
+    - IE
+    # Europe — Nordic
+    - SE
+    - DK
+    - NO
+    - FI
+    - IS
+    # Europe — Central & Eastern
+    - PL
+    - CZ
+    - SK
+    - HU
+    - RO
+    - BG
+    - HR
+    - SI
+    - RS
+    - BA
+    - ME
+    - MK
+    - AL
+    - UA
+    - MD
+    # Europe — Baltic
+    - EE
+    - LT
+    - LV
+    # Europe — Mediterranean
+    - GR
+    - CY
+    - MT
+    - TR
+    # Middle East
+    - AE
+  # Uncomment to use region-based filtering instead of (or in addition to)
+  # individual country codes:
+  # regions:
+  #   - north_america
+  #   - europe
+  #   - middle_east
+
+
+# ----------------------------------------------------------------------------
+# Seniority Filter
+# ----------------------------------------------------------------------------
+# Determines the minimum job title seniority required to pass.
+#
+# minimum_level:
+#   The lowest acceptable seniority tier (inclusive). Options ranked from
+#   most senior to least:
+#     c_suite > founder > president > vp > director > head > partner >
+#     owner > manager > administrator
+#
+#   Setting "manager" means Manager and everything above passes.
+#   Setting "director" means Director, VP, President, Founder, C-Suite pass
+#   but Manager and below are rejected.
+#
+# additional_senior_patterns:
+#   Extra regex patterns to treat as senior (word-boundary matching applied).
+#   Use this to add company-specific or industry-specific senior titles
+#   that the default patterns might miss.
+#
+# additional_exclusions:
+#   Extra regex patterns to ALWAYS reject, even if a seniority keyword matches.
+#   Useful for false-positive titles like "Intern Manager" or "Student VP".
+#
+seniority:
+  minimum_level: "manager"
+  # additional_senior_patterns:
+  #   - "Department Head"
+  #   - "Division Lead"
+  #   - "Country Manager"
+  # additional_exclusions:
+  #   - "Intern Manager"
+  #   - "Student"
+  #   - "Volunteer Coordinator"
+
+
+# ----------------------------------------------------------------------------
+# Company-Name Fallback Rule
+# ----------------------------------------------------------------------------
+# The KEY insight: missing data is NOT the same as known bad data.
+#
+# When a lead has incomplete geographic or seniority data, the fallback rule
+# determines whether to give them the benefit of the doubt.
+#
+# How it works:
+#   - Missing location + has company name  -> INCLUDE (company_fallback)
+#   - Known bad location (code not in allowlist) -> REJECT
+#   - Missing seniority + has company name -> INCLUDE (company_fallback)
+#   - Known bad seniority (title confirmed non-senior) -> REJECT
+#   - Missing everything + no company name -> REJECT (nothing to work with)
+#
+# enabled:
+#   Set to false to reject ANY lead with missing data (strict mode).
+#
+# require_company_name:
+#   When true, fallback only applies if the lead has a non-empty company name.
+#   When false, leads with missing data pass even without a company name.
+#
+fallback:
+  enabled: true
+  require_company_name: true
+
+
+# ----------------------------------------------------------------------------
+# Company-Level Filters (Optional)
+# ----------------------------------------------------------------------------
+# Additional filters based on company attributes. All fields are optional —
+# omit or comment out any you don't need.
+#
+# min_employees / max_employees:
+#   Headcount range. Only applied if the lead has employee count data.
+#   Leads WITHOUT employee data are NOT rejected (missing != bad).
+#
+# industries:
+#   Allowlist of target industries (case-insensitive substring match).
+#   Empty list or omitted = all industries pass.
+#
+# exclude_industries:
+#   Blocklist of industries to always reject (case-insensitive substring).
+#   Applied AFTER the industries allowlist.
+#
+# company:
+#   min_employees: 10
+#   max_employees: 10000
+#   industries: []
+#   exclude_industries:
+#     - "staffing"
+#     - "recruitment"
+#     - "temp agency"
+
+
+# ----------------------------------------------------------------------------
+# Custom Field Filters (Optional)
+# ----------------------------------------------------------------------------
+# Define arbitrary filters on any CSV column. Each entry specifies:
+#   field:    CSV column name
+#   operator: "contains", "not_contains", "equals", "not_equals",
+#             "regex", "not_empty", "empty"
+#   value:    the comparison value (not needed for not_empty/empty)
+#   case_sensitive: true/false (default false)
+#
+# Example: only keep leads who have a LinkedIn URL
+# custom_filters:
+#   - field: "linkedin_profile_url"
+#     operator: "not_empty"
+#
+# Example: exclude leads from a specific company
+# custom_filters:
+#   - field: "company_name"
+#     operator: "not_contains"
+#     value: "Acme Corp"

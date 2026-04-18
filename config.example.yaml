@@ -1,0 +1,90 @@
+# MarketingOS Configuration
+# Built by Sendora AI — sendora.ai
+#
+# Copy this file to config.yaml and customize for your business.
+# Most fields are optional — the pipeline works with just company.name and company.icp.
+
+company:
+  name: "Your Company"
+  icp:
+    # ISO 3166-1 alpha-2 country codes for your target markets
+    geo: [US, CA, GB, DE, FR, ES, NL, IT]
+    # Minimum seniority level: c_suite, founder, vp, director, manager
+    seniority_min: "manager"
+    # Industries to target (empty = all)
+    industries: []
+    # Industries to exclude
+    exclude_industries: []
+
+# --- Stage 2: Convert ---
+convert:
+  enrichment:
+    # Options: "none", "apify", "proxycurl", "file"
+    # "none" = skip paid enrichment, use free headline parsing only
+    # "file" = load enrichment data from a JSON file (for testing)
+    provider: "none"
+    api_key: ""
+    # file_path: "./enrichment_data.json"  # for "file" provider
+
+  email_verification:
+    # Options: "none", "regex", "million_verifier", "zerobounce"
+    # "none" = skip verification
+    # "regex" = validate email format only (no API needed)
+    provider: "regex"
+    api_key: ""
+    # Parallel workers for verification (default 5)
+    workers: 5
+    # Delay between API calls in seconds (rate limiting)
+    delay: 0.15
+
+  dedup:
+    # Primary key for deduplication
+    key: "linkedin_url"
+    # Fallback keys if primary is empty
+    fallback_keys: ["email", "full_name+company_name"]
+    # Path to history file (previously processed leads)
+    # history_file: "./history/seen_leads.csv"
+
+# --- Stage 3: Engage ---
+engage:
+  outreach:
+    # Options: "none", "csv", "instantly", "lemlist"
+    # "none" = output to CSV only
+    provider: "none"
+    api_key: ""
+    campaign_id: ""
+    batch_size: 500
+
+# --- Stage 4: Nurture ---
+nurture:
+  newsletter:
+    # Options: "none", "csv", "beehiiv", "convertkit"
+    # "none" = output to CSV only
+    provider: "none"
+    api_key: ""
+    publication_id: ""
+
+  email_sender:
+    # Options: "none", "console", "resend", "sendgrid"
+    # "none" = skip welcome sequence
+    # "console" = print emails to terminal
+    provider: "none"
+    api_key: ""
+    from_email: "hello@yourcompany.com"
+    from_name: "Your Company"
+
+  welcome:
+    # Send window (timezone-aware)
+    timezone: "America/New_York"
+    prime_start: "09:30"
+    prime_end: "16:00"
+    prime_batch: 50
+    offpeak_batch: 20
+
+  engagement:
+    # Scoring thresholds
+    super_fan_open_rate: 0.70
+    super_fan_click_rate: 0.10
+    active_open_rate: 0.40
+    active_days: 30
+    cooling_days: 60

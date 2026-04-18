@@ -1,0 +1,166 @@
+# Touchpoint Cadence Configuration
+# Each touchpoint = Call + Email + SMS fired on the same day.
+# Count touchpoints, not individual sends.
+
+default:
+  touchpoints: 6
+  spacing_days: 4
+  channels: [email, call, sms]
+  total_duration_days: ~30
+  note: "Standard cadence for cold outbound. Fits most B2B campaigns."
+
+  sequence:
+    - touchpoint: 1
+      day: 1
+      email:
+        type: "cold_open"
+        subject_style: "3-5 words, lowercase, looks like a reply"
+        body_rule: "First sentence = full pitch. Specific result + one number."
+      call:
+        type: "cold_call"
+        script: "15-second pitch if live. 20-30s voicemail."
+      sms:
+        type: "contextual"
+        length: "60-80 words"
+        tone: "casual, lowercase, line breaks"
+        cta: "relevance question"
+
+    - touchpoint: 2
+      day: 5
+      email:
+        type: "follow_up"
+        angle: "different proof point or angle from TP1"
+        rule: "Blame yourself, not the prospect. No 'just checking in.'"
+      call:
+        type: "follow_up_call"
+        script: "Reference the value prop, not the previous call."
+      sms:
+        type: "contextual"
+        length: "60-80 words"
+        tone: "casual, different angle from TP1 SMS"
+        cta: "relevance question"
+
+    - touchpoint: 3
+      day: 9
+      email:
+        type: "value_add"
+        angle: "share a resource, insight, or relevant data point"
+        rule: "Give before you ask. This touch adds value, not pressure."
+      call:
+        type: "follow_up_call"
+        script: "Short. Reference the value you sent by email."
+      sms:
+        type: "one_liner_nudge"
+        length: "15-30 words"
+        tone: "extremely casual, low pressure"
+
+    - touchpoint: 4
+      day: 14
+      email:
+        type: "social_proof"
+        angle: "case study or specific client result"
+        rule: "One number + one timeframe. Make it feel real."
+      call:
+        type: "follow_up_call"
+        script: "Lead with the case study result."
+      sms:
+        type: "one_liner_nudge"
+        length: "15-30 words"
+        tone: "casual, reference the result briefly"
+
+    - touchpoint: 5
+      day: 19
+      email:
+        type: "objection_preempt"
+        angle: "address the most common reason people don't reply"
+        rule: "Show you understand their hesitation. Reframe it."
+      call:
+        type: "follow_up_call"
+        script: "Conversational. Acknowledge they're busy."
+      sms:
+        type: "one_liner_nudge"
+        length: "15-30 words"
+        tone: "casual, self-aware"
+
+    - touchpoint: 6
+      day: 24
+      email:
+        type: "breakup"
+        angle: "graceful close. No guilt. Leave the door open."
+        rule: "Short. 2-3 sentences max. Genuine."
+      call:
+        type: "final_call"
+        script: "Brief voicemail. 'Last note from me. If this is ever relevant, I'm around.'"
+      sms:
+        type: "graceful_close"
+        length: "15-25 words"
+        tone: "warm, no pressure, door open"
+
+# Aggressive cadence: for high-intent or inbound-adjacent leads
+aggressive:
+  touchpoints: 8
+  spacing_days: 3
+  channels: [email, call, sms]
+  total_duration_days: ~25
+  note: "For leads who showed intent (website visit, content download, event attendance). Shorter spacing is acceptable because they already know you exist."
+
+  overrides:
+    sms_contextual_touchpoints: [1, 2, 3]
+    sms_nudge_touchpoints: [4, 5, 6, 7, 8]
+    email_tp1_reference_trigger: true
+
+# Warm cadence: for referrals, re-engagement, or warm introductions
+warm:
+  touchpoints: 4
+  spacing_days: 5
+  channels: [email, call, sms]
+  total_duration_days: ~20
+  note: "For leads with existing relationship or warm introduction. Fewer touches needed. Each touch can be more conversational."
+
+  overrides:
+    sms_contextual_touchpoints: [1, 2, 3, 4]
+    sms_nudge_touchpoints: []
+    email_tone: "conversational, reference the connection"
+    call_tone: "mention the referral or prior relationship first"
+
+# Channel-level configuration
+channel_config:
+  email:
+    max_per_day_per_domain: 50
+    warm_up_required: true
+    sender_rotation: true
+    subject_rules:
+      max_words: 5
+      case: "lowercase"
+      style: "looks like a reply or internal forward"
+    body_rules:
+      first_sentence: "must contain the full pitch"
+      cta_style: "ask about relevance, not time"
+      no_em_dashes: true
+      no_external_links_in_body: false
+
+  call:
+    max_attempts_per_touchpoint: 1
+    voicemail_max_seconds: 30
+    live_pitch_max_seconds: 15
+    always_leave_voicemail: true
+
+  sms:
+    max_length_contextual: 80  # words
+    max_length_nudge: 30  # words
+    tone: "casual, lowercase"
+    no_salutations: true
+    no_signatures: true
+    line_breaks: true
+
+# Timing rules
+timing:
+  best_call_windows:
+    - "10:00-11:30 local time"
+    - "14:00-16:00 local time"
+  avoid_calls:
+    - "Monday before 10:00"
+    - "Friday after 15:00"
+  email_send_time: "08:00-09:00 local time"
+  sms_send_time: "10:00-11:00 local time"
+  note: "Stagger channels within the same touchpoint day. Email early morning, call mid-morning, SMS late morning."

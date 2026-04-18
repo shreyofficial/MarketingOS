@@ -1,0 +1,286 @@
+# Column Map — header variations for each standard field
+# Used by normalize_csv.py to detect columns in any B2B lead CSV.
+#
+# Structure per field:
+#   exact   — priority-ordered list of exact header matches (case-insensitive, stripped)
+#   keywords — list of keyword groups; a header matches if ALL keywords in a group appear
+#
+# To add support for a new CRM/tool export, just append its header names here.
+# Built by Sendora AI — sendora.ai
+
+fields:
+
+  linkedin_url:
+    exact:
+      - linkedin url
+      - linkedin_url
+      - linkedin profile url
+      - linkedin profile
+      - profile url
+      - profile_url
+      - author profile url
+      - person linkedin url
+      - linkedin member url
+      - linkedin link
+      - li url
+      - li_url
+      - linkedin_profile_url
+      - prospect linkedin
+      - contact linkedin url
+      - linkedin address
+    keywords:
+      - [linkedin, url]
+      - [linkedin, profile]
+      - [linkedin, link]
+      - [li, url]
+      - [profile, url]
+
+  email:
+    exact:
+      - email
+      - email address
+      - email_address
+      - e-mail
+      - e_mail
+      - work email
+      - work_email
+      - business email
+      - personal email
+      - contact email
+      - primary email
+      - emailaddress
+      - prospect email
+      - person email
+      - lead email
+    keywords:
+      - [email]
+      - [e-mail]
+      - [mail, address]
+
+  first_name:
+    exact:
+      - first name
+      - first_name
+      - firstname
+      - given name
+      - given_name
+      - givenname
+      - fname
+      - first
+      - person first name
+      - contact first name
+      - prospect first name
+      - lead first name
+    keywords:
+      - [first, name]
+      - [given, name]
+
+  last_name:
+    exact:
+      - last name
+      - last_name
+      - lastname
+      - surname
+      - family name
+      - family_name
+      - familyname
+      - lname
+      - last
+      - person last name
+      - contact last name
+      - prospect last name
+      - lead last name
+    keywords:
+      - [last, name]
+      - [family, name]
+      - [sur, name]
+
+  full_name:
+    exact:
+      - full name
+      - full_name
+      - fullname
+      - name
+      - display name
+      - display_name
+      - displayname
+      - author
+      - person name
+      - contact name
+      - prospect name
+      - lead name
+      - person full name
+    keywords:
+      - [full, name]
+      - [display, name]
+
+  headline:
+    exact:
+      - headline
+      - linkedin headline
+      - linkedin_headline
+      - profile headline
+      - tagline
+      - bio
+      - title headline
+      - person headline
+      - professional headline
+      - summary headline
+      - about
+      - description
+    keywords:
+      - [headline]
+      - [tagline]
+      - [professional, headline]
+
+  job_title:
+    exact:
+      - job title
+      - job_title
+      - jobtitle
+      - title
+      - position
+      - role
+      - designation
+      - occupation
+      - person title
+      - contact title
+      - current title
+      - current position
+      - work title
+      - professional title
+    keywords:
+      - [job, title]
+      - [position]
+      - [role]
+      - [designation]
+
+  company_name:
+    exact:
+      - company name
+      - company_name
+      - companyname
+      - company
+      - organization
+      - organisation
+      - org
+      - employer
+      - current company
+      - current_company
+      - person company
+      - work company
+      - business name
+      - account name
+      - firm
+    keywords:
+      - [company, name]
+      - [company]
+      - [organization]
+      - [employer]
+      - [account, name]
+
+  location:
+    exact:
+      - location
+      - city
+      - region
+      - geography
+      - geo
+      - address
+      - country
+      - state
+      - person location
+      - prospect location
+      - contact location
+      - city state
+      - city_state
+      - metro area
+    keywords:
+      - [location]
+      - [city]
+      - [geography]
+      - [metro]
+
+  phone:
+    exact:
+      - phone
+      - phone number
+      - phone_number
+      - phonenumber
+      - mobile
+      - mobile number
+      - cell
+      - cell phone
+      - telephone
+      - tel
+      - work phone
+      - direct phone
+      - contact phone
+      - business phone
+    keywords:
+      - [phone]
+      - [mobile]
+      - [telephone]
+      - [cell]
+
+  website:
+    exact:
+      - website
+      - website url
+      - website_url
+      - web
+      - url
+      - site
+      - company website
+      - company_website
+      - company url
+      - domain
+      - web address
+      - homepage
+      - company domain
+      - business website
+    keywords:
+      - [website]
+      - [web, url]
+      - [company, url]
+      - [homepage]
+      - [domain]
+
+  source:
+    exact:
+      - source
+      - lead source
+      - lead_source
+      - origin
+      - channel
+      - acquisition source
+      - campaign source
+      - utm_source
+      - data source
+      - list name
+      - list_name
+      - import source
+    keywords:
+      - [source]
+      - [origin]
+      - [lead, source]
+
+  notes:
+    exact:
+      - notes
+      - note
+      - comments
+      - comment
+      - description
+      - memo
+      - additional info
+      - additional_info
+      - remarks
+      - extra
+      - context
+      - custom notes
+    keywords:
+      - [notes]
+      - [comment]
+      - [remarks]
+      - [memo]

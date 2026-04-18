@@ -1,0 +1,23 @@
+# Welcome sequence configuration
+emails:
+  - id: welcome_1
+    delay_hours: 0
+    subject: "Welcome — here's what to expect"
+    template: templates/welcome_1.md
+  - id: welcome_2
+    delay_hours: 24
+    subject: "The one thing most teams get wrong"
+    template: templates/welcome_2.md
+  - id: welcome_3
+    delay_hours: 72
+    subject: "Your next step"
+    template: templates/welcome_3.md
+
+send_window:
+  prime_start: "09:30"
+  prime_end: "16:00"
+  timezone: "America/New_York"
+  prime_batch: 50
+  offpeak_batch: 20
+
+state_file: .welcome_state.json

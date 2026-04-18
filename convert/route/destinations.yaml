@@ -1,0 +1,23 @@
+qualified:
+  type: csv
+  path: ./output/qualified_leads.csv
+
+fallback:
+  type: csv
+  path: ./output/fallback_leads.csv
+
+newsletter:
+  type: csv
+  path: ./output/newsletter_pool.csv
+
+rejected:
+  type: csv
+  path: ./output/rejected_leads.csv
+
+# Uncomment to push to an outreach platform:
+# outreach_api:
+#   type: webhook
+#   url: https://api.instantly.ai/api/v2/leads/add
+#   headers:
+#     Authorization: "Bearer YOUR_API_KEY"
+#   batch_size: 500
