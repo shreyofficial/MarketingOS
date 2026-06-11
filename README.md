@@ -2,7 +2,7 @@
 
 The open-source pipeline that turns strangers into customers.
 
-Built and battle-tested at [Sendora AI](https://sendora.ai), where we generated **4M+ impressions** and **20,000+ leads** in the last few months using this exact system.
+Built and battle-tested in production, where we generated **2.2M+ impressions** and **20,000+ leads** in the last 12 months using this exact system.
 
 | Stage | What it does | Modules |
 |---|---|---|
