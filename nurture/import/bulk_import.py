@@ -16,7 +16,7 @@ Usage:
     python3 bulk_import.py subscribers.csv --provider dummy --batch-size 100
     python3 bulk_import.py subscribers.csv --provider beehiiv --tags "source:import"
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

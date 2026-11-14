@@ -17,7 +17,7 @@ Usage:
     python3 engagement_scorer.py subscribers.csv --config thresholds.yaml
     cat subscribers.csv | python3 engagement_scorer.py - --output scored.csv
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

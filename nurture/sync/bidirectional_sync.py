@@ -15,7 +15,7 @@ Usage:
     python3 bidirectional_sync.py --db subscribers.csv --provider dummy --direction pull
     python3 bidirectional_sync.py --db subscribers.csv --provider dummy --direction push
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

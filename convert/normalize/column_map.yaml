@@ -6,7 +6,7 @@
 #   keywords — list of keyword groups; a header matches if ALL keywords in a group appear
 #
 # To add support for a new CRM/tool export, just append its header names here.
-# Built by Sendora AI — sendora.ai
+# Built by OsmoSync -- osmosync.com
 
 fields:
 

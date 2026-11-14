@@ -9,7 +9,7 @@ credential suffixes from names.
 Usage:
     python3 headline_parser.py "CEO @ Acme Corp || Investor"
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

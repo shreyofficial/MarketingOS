@@ -4,7 +4,7 @@ geo.py — Geographic filtering module for ICP qualification.
 Resolves country codes, maps full country names to ISO 3166-1 alpha-2,
 classifies countries into regions, and checks against an allowlist.
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

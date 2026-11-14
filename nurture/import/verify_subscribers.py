@@ -11,7 +11,7 @@ Usage:
     python3 verify_subscribers.py subscribers.csv --provider regex
     python3 verify_subscribers.py subscribers.csv --provider regex --output verified.csv --invalid invalid.csv
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

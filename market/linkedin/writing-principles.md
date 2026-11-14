@@ -36,7 +36,7 @@ Show, don't tell. "We leverage AI-powered solutions to optimize pipeline efficie
 
 **What bad looks like:**
 
-> At Sendora, we're passionate about helping B2B companies leverage cutting-edge AI technology to transform their sales development processes and drive sustainable revenue growth.
+> At OsmoSync, we're passionate about helping B2B companies leverage cutting-edge AI technology to transform their sales development processes and drive sustainable revenue growth.
 
 This is a mission statement cosplaying as a LinkedIn post. Nobody stops scrolling for this.
 

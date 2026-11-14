@@ -37,7 +37,7 @@ Each stage feeds the next. Every module works standalone, but they connect into 
 
 ```bash
 # Clone
-git clone https://github.com/shreyofficial/MarketingOS.git
+git clone https://github.com/shreyvaughn/MarketingOS.git
 cd MarketingOS
 
 # Normalize messy lead data (works on ANY CSV format)
@@ -154,4 +154,4 @@ MIT
 
 ---
 
-Built by [Sendora AI](https://sendora.ai)
+Built by [OsmoSync](https://osmosync.com)

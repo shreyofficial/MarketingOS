@@ -21,7 +21,7 @@ Usage:
   python3 normalize_csv.py input.csv --source "Apollo"     # tag all rows with source
   python3 normalize_csv.py input.csv --config my_map.yaml  # custom column map file
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 import argparse
@@ -820,7 +820,7 @@ def run_normalizer(
 def build_arg_parser() -> argparse.ArgumentParser:
     """Build the command-line argument parser."""
     parser = argparse.ArgumentParser(
-        description="Universal B2B lead CSV normalizer. Built by Sendora AI.",
+        description="Universal B2B lead CSV normalizer. Built by OsmoSync.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Examples:\n"

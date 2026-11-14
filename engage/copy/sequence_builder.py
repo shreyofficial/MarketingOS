@@ -2,7 +2,7 @@
 """
 Sequence Builder -- Multi-touch B2B email sequence generator.
 
-Generates cold outreach email sequences following Sendora's copy rules.
+Generates cold outreach email sequences following OsmoSync's copy rules.
 With an LLM API key, generates full copy. Without one, outputs structured
 templates/outlines ready for manual writing.
 
@@ -28,7 +28,7 @@ Usage:
         --touchpoints 4 \\
         --output sequence.md
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 import argparse
@@ -294,7 +294,7 @@ def generate_template(
         f"",
         f"---",
         f"",
-        f"*Built by Sendora AI -- sendora.ai*",
+        f"*Built by OsmoSync -- osmosync.com*",
     ])
 
     return "\n".join(lines)
@@ -305,7 +305,7 @@ def generate_template(
 # ---------------------------------------------------------------------------
 
 SYSTEM_PROMPT = """\
-You are a B2B cold email copywriter for Sendora AI. You write outreach sequences \
+You are a B2B cold email copywriter for OsmoSync. You write outreach sequences \
 that sound human, not AI-generated.
 
 RULES (non-negotiable):
@@ -481,7 +481,7 @@ def generate_with_llm(
         f"",
         f"---",
         f"",
-        f"*Built by Sendora AI -- sendora.ai*",
+        f"*Built by OsmoSync -- osmosync.com*",
     ])
 
     return "\n".join(lines)
@@ -493,8 +493,8 @@ def generate_with_llm(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Generate multi-touch B2B email sequences following Sendora copy rules.",
-        epilog="Built by Sendora AI -- sendora.ai",
+        description="Generate multi-touch B2B email sequences following OsmoSync copy rules.",
+        epilog="Built by OsmoSync -- osmosync.com",
     )
     parser.add_argument(
         "--proof",

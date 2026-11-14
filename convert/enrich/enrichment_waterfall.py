@@ -13,7 +13,7 @@ Usage:
         --provider dummy \\
         --output enriched.csv
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

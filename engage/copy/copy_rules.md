@@ -1,6 +1,6 @@
 # B2B Outreach Copy Rules
 
-These rules come from real campaign data across cold email, SMS, and LinkedIn. They apply to all Sendora client outreach and internal campaigns.
+These rules come from real campaign data across cold email, SMS, and LinkedIn. They apply to all OsmoSync client outreach and internal campaigns.
 
 Run `anti_ai_checker.py` against every piece of copy before sending. If it scores above 15, rewrite.
 
@@ -204,4 +204,4 @@ Before any copy goes live:
 
 ---
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com

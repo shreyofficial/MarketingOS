@@ -17,7 +17,7 @@ Usage:
     python3 segmenter.py all_leads.csv --output-dir ./segments/
     python3 segmenter.py all_leads.csv --output-dir ./segments/ --geo-col country_code --seniority-col seniority_level
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

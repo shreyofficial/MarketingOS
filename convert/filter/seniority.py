@@ -5,7 +5,7 @@ Detects whether a person's job title or LinkedIn headline indicates
 decision-maker seniority (Manager level and above). Uses pre-compiled
 regex patterns for high-throughput processing.
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

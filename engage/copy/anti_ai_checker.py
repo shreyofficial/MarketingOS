@@ -13,7 +13,7 @@ Usage:
     python3 anti_ai_checker.py email.txt --no-color
     python3 anti_ai_checker.py email.txt --json
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 import argparse
@@ -445,7 +445,7 @@ def format_result_json(result: CheckResult, source_label: str = "") -> dict:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Detect AI-generated patterns in B2B outreach copy.",
-        epilog="Built by Sendora AI -- sendora.ai",
+        epilog="Built by OsmoSync -- osmosync.com",
     )
     parser.add_argument(
         "files",

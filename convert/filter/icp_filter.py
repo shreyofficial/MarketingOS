@@ -19,7 +19,7 @@ Usage:
   python3 icp_filter.py normalized.csv --config custom-icp.yaml
   python3 icp_filter.py normalized.csv --output-dir /tmp/filtered/
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations
@@ -511,7 +511,7 @@ def _pct(part: int, whole: int) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="ICP filter — qualify leads against your Ideal Customer Profile.",
-        epilog="Built by Sendora AI — sendora.ai",
+        epilog="Built by OsmoSync -- osmosync.com",
     )
     parser.add_argument(
         "input_csv",

@@ -16,7 +16,7 @@ Usage:
     python3 welcome_sequence.py --config sequence.yaml --subscribers new_subscribers.csv
     python3 welcome_sequence.py --config sequence.yaml --subscribers new_subscribers.csv --sender console
 
-Built by Sendora AI -- sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

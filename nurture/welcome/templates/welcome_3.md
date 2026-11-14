@@ -10,7 +10,7 @@ That document becomes the spec for your first AI-operated process. You hand it t
 
 This is how you go from "using AI tools" to "running AI operations." The difference is that tools help individuals work faster. Operations let the business run with less manual intervention at every step.
 
-If you want to see how we have built this across sales, marketing, and client delivery at Sendora, keep an eye on the next few newsletters. We break down real systems with real numbers.
+If you want to see how we have built this across sales, marketing, and client delivery at OsmoSync, keep an eye on the next few newsletters. We break down real systems with real numbers.
 
 And if you want to skip ahead and talk about what this could look like for {{company}}, reply to this email. We are always happy to talk shop.
 

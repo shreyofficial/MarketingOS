@@ -13,7 +13,7 @@ Providers:
 Usage:
     python3 email_verifier.py leads.csv --provider regex --workers 5
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

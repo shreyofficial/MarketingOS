@@ -129,6 +129,6 @@ The entire framework is plain Markdown. No tooling required. No vendor lock-in. 
 
 ## Origin
 
-This framework was developed at [Sendora AI](https://sendora.ai) as part of our work building AI operating systems for B2B companies. It powers a production agent that manages lead pipelines, writes marketing content, handles client operations, and coordinates across a distributed team — autonomously, with clear boundaries, every day.
+This framework was developed at [OsmoSync](https://osmosync.com) as part of our work building AI operating systems for B2B companies. It powers a production agent that manages lead pipelines, writes marketing content, handles client operations, and coordinates across a distributed team — autonomously, with clear boundaries, every day.
 
 The files in this directory are generalized templates extracted from that production system. They work as-is for any B2B team that wants to move beyond system prompts.

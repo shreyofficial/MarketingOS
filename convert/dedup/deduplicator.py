@@ -13,7 +13,7 @@ Usage:
     python3 deduplicator.py leads1.csv leads2.csv \\
         --history seen.csv --key linkedin_url --output deduped.csv
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

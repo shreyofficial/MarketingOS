@@ -9,7 +9,7 @@ Usage:
     python3 router.py qualified.csv rejected.csv fallback.csv \\
         --config destinations.yaml
 
-Built by Sendora AI — sendora.ai
+Built by OsmoSync -- osmosync.com
 """
 
 from __future__ import annotations

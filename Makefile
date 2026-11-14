@@ -1,5 +1,5 @@
 # MarketingOS — Quick Commands
-# Built by Sendora AI — sendora.ai
+# Built by OsmoSync -- osmosync.com
 
 SAMPLE_DIR = sample_data
 OUTPUT_DIR = output
